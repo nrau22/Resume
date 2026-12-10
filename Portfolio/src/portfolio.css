@@ -78,6 +78,10 @@ button:focus-visible {
   gap: 1rem;
 }
 
+.project-grid>.project:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .project {
   padding: clamp(1rem, 4vw, 2rem);
   border: 1px solid var(--border);
@@ -150,6 +154,20 @@ button:focus-visible {
   object-fit: contain;
 }
 
+.gallery-six {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Rajaus: yläreuna (tilapalkki) leikataan pois */
+.crop-top img {
+  transform: scale(1.04);
+  transform-origin: bottom center;
+}
+
+.gallery.crop-top img {
+  aspect-ratio: 9 / 16;
+}
+
 .preview {
   max-width: min(92vw, 70rem);
   max-height: 92vh;
@@ -164,13 +182,19 @@ button:focus-visible {
   background: #000c;
 }
 
-.preview form {
+.preview-toolbar {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
   margin-bottom: .75rem;
 }
 
-.preview button {
+.preview-counter {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.preview-toolbar button {
   padding: .3rem .85rem;
   border: 0;
   border-radius: .35rem;
@@ -179,12 +203,55 @@ button:focus-visible {
   cursor: pointer;
 }
 
-.preview img {
+.preview-stage {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.preview-image {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.preview-image img {
   display: block;
+  flex: none;
   max-width: 100%;
   max-height: 75vh;
-  margin-inline: auto;
   object-fit: contain;
+}
+
+.preview-nav {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.preview-nav:hover {
+  border-color: var(--accent);
+}
+
+.preview-toolbar button:focus-visible,
+.preview-nav:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (min-width: 900px) {
+  .gallery-six {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 640px) {
@@ -192,7 +259,34 @@ button:focus-visible {
     grid-template-columns: 1fr;
   }
 
-  .gallery {
+  .gallery,
+  .gallery-six {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .preview-nav {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+}
+
+.highlight-list {
+  max-width: 70ch;
+  margin: 1rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.highlight-list li {
+  margin-top: .35rem;
+  padding-left: .2rem;
+}
+
+.highlight-list li::marker {
+  color: var(--accent);
+}
+
+.project .project-note {
+  color: var(--muted);
+  font-size: .9rem;
+  font-style: italic;
 }
