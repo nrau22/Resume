@@ -1,13 +1,26 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   font-family: system-ui, sans-serif;
-  color: #edf4fa;
-  background: #10171e;
   line-height: 1.6;
-  --surface: #19242e;
-  --border: #344854;
-  --muted: #b6c7d4;
-  --accent: #82e1d5;
+
+  /* Paletti */
+  --chocolate: #493329;
+  --cream: #f3e9d7;
+  --forest: #4e7965;
+  --purple: #79518e;
+  --gold: #e6b83e;
+
+  /* Johdetut sävyt */
+  --bg: var(--cream);
+  --surface: #fbf6ec;
+  --surface-deep: #e9dcc3;
+  --muted: #6a5648;
+  --border: var(--forest);
+  --accent: var(--purple);
+  --on-accent: var(--cream);
+
+  color: var(--chocolate);
+  background: var(--bg);
 }
 
 * {
@@ -23,7 +36,7 @@ button {
 }
 
 button:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--purple);
   outline-offset: 4px;
 }
 
@@ -39,20 +52,21 @@ button:focus-visible {
   align-items: center;
   gap: 1.5rem;
   padding-bottom: 2rem;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 4px solid var(--gold);
 }
 
 .profile-photo {
   display: block;
   width: 104px;
   height: 104px;
-  border: 2px solid var(--border);
+  border: 2px solid var(--forest);
   border-radius: 50%;
   object-fit: cover;
 }
 
 .profile h1 {
   margin: 0;
+  color: var(--chocolate);
   font-size: clamp(2.1rem, 7vw, 4rem);
   line-height: 1.05;
   letter-spacing: -.05em;
@@ -68,7 +82,11 @@ button:focus-visible {
 }
 
 .projects h2 {
+  display: inline-block;
   margin: 0 0 1rem;
+  padding-bottom: .15rem;
+  border-bottom: 3px solid var(--gold);
+  color: var(--chocolate);
   font-size: 1.7rem;
 }
 
@@ -78,13 +96,14 @@ button:focus-visible {
   gap: 1rem;
 }
 
-.project-grid>.project:last-child:nth-child(odd) {
+.project-grid > .project:last-child:nth-child(odd) {
   grid-column: 1 / -1;
 }
 
 .project {
   padding: clamp(1rem, 4vw, 2rem);
   border: 1px solid var(--border);
+  border-top: 4px solid var(--gold);
   border-radius: 1rem;
   background: var(--surface);
 }
@@ -109,6 +128,27 @@ button:focus-visible {
   font-size: .9rem;
 }
 
+.project .project-note {
+  color: var(--muted);
+  font-size: .9rem;
+  font-style: italic;
+}
+
+.highlight-list {
+  max-width: 70ch;
+  margin: 1rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.highlight-list li {
+  margin-top: .35rem;
+  padding-left: .2rem;
+}
+
+.highlight-list li::marker {
+  color: var(--forest);
+}
+
 .technology-list {
   display: flex;
   flex-wrap: wrap;
@@ -120,10 +160,36 @@ button:focus-visible {
 
 .technology-list li {
   padding: .2rem .65rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--purple);
   border-radius: 999px;
-  color: var(--accent);
+  background: var(--purple);
+  color: var(--cream);
   font-size: .85rem;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1rem;
+}
+
+.project-links a {
+  padding: .35rem .9rem;
+  border: 1px solid var(--purple);
+  border-radius: .4rem;
+  color: var(--purple);
+  text-decoration: none;
+}
+
+.project-links a:hover {
+  background: var(--purple);
+  color: var(--cream);
+}
+
+.project-links a:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 3px;
 }
 
 .gallery {
@@ -133,18 +199,23 @@ button:focus-visible {
   margin-top: 1.5rem;
 }
 
+.gallery-six,
+.gallery-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .gallery button {
   min-width: 0;
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: .6rem;
-  background: #10171e;
+  background: var(--surface-deep);
   cursor: zoom-in;
 }
 
 .gallery button:hover {
-  border-color: var(--accent);
+  border-color: var(--purple);
 }
 
 .gallery img {
@@ -152,10 +223,6 @@ button:focus-visible {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: contain;
-}
-
-.gallery-six {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 /* Rajaus: yläreuna (tilapalkki) leikataan pois */
@@ -179,7 +246,7 @@ button:focus-visible {
 }
 
 .preview::backdrop {
-  background: #000c;
+  background: rgb(30 18 12 / .8);
 }
 
 .preview-toolbar {
@@ -198,8 +265,8 @@ button:focus-visible {
   padding: .3rem .85rem;
   border: 0;
   border-radius: .35rem;
-  background: var(--accent);
-  color: #10171e;
+  background: var(--gold);
+  color: var(--chocolate);
   cursor: pointer;
 }
 
@@ -232,20 +299,29 @@ button:focus-visible {
   border: 1px solid var(--border);
   border-radius: 50%;
   background: var(--surface);
-  color: var(--accent);
+  color: var(--purple);
   font-size: 1.6rem;
   line-height: 1;
   cursor: pointer;
 }
 
 .preview-nav:hover {
-  border-color: var(--accent);
+  border-color: var(--purple);
 }
 
 .preview-toolbar button:focus-visible,
 .preview-nav:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--purple);
   outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 @media (min-width: 900px) {
@@ -260,7 +336,8 @@ button:focus-visible {
   }
 
   .gallery,
-  .gallery-six {
+  .gallery-six,
+  .gallery-three {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -268,25 +345,4 @@ button:focus-visible {
     width: 2.1rem;
     height: 2.1rem;
   }
-}
-
-.highlight-list {
-  max-width: 70ch;
-  margin: 1rem 0 0;
-  padding-left: 1.2rem;
-}
-
-.highlight-list li {
-  margin-top: .35rem;
-  padding-left: .2rem;
-}
-
-.highlight-list li::marker {
-  color: var(--accent);
-}
-
-.project .project-note {
-  color: var(--muted);
-  font-size: .9rem;
-  font-style: italic;
 }

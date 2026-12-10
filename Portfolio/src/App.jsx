@@ -13,6 +13,10 @@ import asukas4 from "./assets/asukas4.jpg";
 import asukas5 from "./assets/asukas5.jpg";
 import asukas6 from "./assets/asukas6.jpg";
 
+import revontuli1 from "./assets/revontuli1.png";
+import revontuli2 from "./assets/revontuli2.png";
+import revontuli3 from "./assets/revontuli3.png";
+
 const projects = [
   {
     id: "kauppakeskus",
@@ -65,6 +69,36 @@ const projects = [
     screenshotLabel: "Asukasviestintäsovelluksen kuvakaappaus",
     screenshots: [asukas1, asukas2, asukas3, asukas4, asukas5, asukas6],
     cropTop: true,
+  },
+  {
+    id: "revontulivahti",
+    name: "Revontulivahti",
+    context: "Oma projekti",
+    description:
+      "72 tunnin revontuliennuste Suomen paikkakunnille. Sovellus kertoo, milloin revontulien näkeminen on todennäköisintä, ja lähettää Discordiin hälytyksen, kun olosuhteet ovat hyvät. Ennustetta voi katsoa ja asetuksia muuttaa myös puhelimella.",
+    highlights: [
+      "Yleiskuva seuraavasta hyvästä hetkestä, tuntikohtaiset Kp- ja pilvisyyskaaviot sekä CSV-lataus",
+      "NOAA:n Kp-ennuste yhdistettynä Open-Meteon pilvisyys- ja päivänvalotietoihin",
+      "Omat hälytysrajat: paikkakunta, Kp, pilvisyys ja ennakkoaika",
+      "Discord-hälytys ajastettuna GitHub Actionsilla, toistosuojalla niin ettei samasta tunnista hälytetä kahdesti",
+      "Asetukset tallentuvat GitHub-issueen, jota sovellus ja hälytys käyttävät yhdessä. Asetusten muuttaminen on salasanan takana",
+    ],
+    technologies: [
+      "Python",
+      "Streamlit",
+      "pandas",
+      "Altair",
+      "GitHub Actions",
+      "Discord-webhook",
+    ],
+    links: [
+      {
+        label: "Avaa sovellus",
+        href: "https://revontulivahti-oma.streamlit.app/",
+      },
+    ],
+    screenshotLabel: "Revontulivahdin kuvakaappaus",
+    screenshots: [revontuli1, revontuli2, revontuli3],
   },
 ];
 
@@ -128,6 +162,22 @@ function App() {
               )}
               {project.note && <p className="project-note">{project.note}</p>}
 
+              {project.links && (
+                <div className="project-links">
+                  {project.links.map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {link.label}
+                      <span className="visually-hidden"> (avautuu uudessa välilehdessä)</span>
+                    </a>
+                  ))}
+                </div>
+              )}
+
               <ul className="technology-list" aria-label="Teknologiat">
                 {project.technologies.map((technology) => (
                   <li key={technology}>{technology}</li>
@@ -136,7 +186,7 @@ function App() {
 
               {project.screenshots && (
                 <div
-                  className={`gallery${project.screenshots.length === 6 ? " gallery-six" : ""}${project.cropTop ? " crop-top" : ""}`}
+                  className={`gallery${project.screenshots.length === 6 ? " gallery-six" : ""}${project.screenshots.length === 3 ? " gallery-three" : ""}${project.cropTop ? " crop-top" : ""}`}
                   aria-label="Kuvakaappaukset"
                 >
                   {project.screenshots.map((src, index) => {
